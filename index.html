@@ -78,7 +78,7 @@ body.ovonly{background:transparent!important}
 body.ovonly header,body.ovonly main>.view:not(#ov),body.ovonly .ovinfo{display:none!important}
 body.ovonly main{max-width:none;padding:0}body.ovonly #ov{display:block!important}
 @media(max-width:700px){.stage{grid-template-columns:1fr}.photo{height:260px;aspect-ratio:auto}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(.ovwrap):not(.ovwrap *){animation:none!important;transition:none!important}}
 .th{width:56px;height:72px;border-radius:12px;flex:none;display:grid;place-items:center;font-weight:800;font-size:24px;color:#fffa;border:1px solid var(--line);background:#0003;cursor:pointer}
 .add{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}.add input{flex:1 1 120px}
 .item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -90,8 +90,7 @@ body.ovonly main{max-width:none;padding:0}body.ovonly #ov{display:block!importan
 body.ovonly .ovwrap{position:fixed;inset:0;aspect-ratio:auto;border:0;border-radius:0;background:transparent}
 body.ovgreen,body.ovgreen .ovwrap{background:#00ff00!important}
 .lt,.qrbox,.ovlogo{position:absolute;color:#fff;transition:transform .9s cubic-bezier(.2,.9,.2,1),opacity .6s}
-.lt{left:calc(var(--u)*405);bottom:calc(var(--u)*52);display:flex;gap:calc(var(--u)*8);align-items:flex-end}
-.lt.hide{transform:translateY(170%);opacity:0}
+.lt{left:50%;width:max-content;transform:translateX(-50%);bottom:calc(var(--u)*52);display:flex;gap:calc(var(--u)*8);align-items:flex-end}
 .lt .pt{width:calc(var(--u)*170);height:calc(var(--u)*208);flex:none;border-radius:calc(var(--u)*16);border:calc(var(--u)*3) solid #e4ecff;display:grid;place-items:center;font-size:calc(var(--u)*70);font-weight:800;color:#fff9;overflow:hidden;box-shadow:0 calc(var(--u)*8) calc(var(--u)*30) #0006}
 .lt .pn{display:grid;grid-template-columns:calc(var(--u)*917) calc(var(--u)*165);grid-template-rows:calc(var(--u)*56) 1fr;height:calc(var(--u)*188);border-radius:calc(var(--u)*14);overflow:hidden;background:linear-gradient(180deg,#56699fd9,#2a3a70e6);border:1px solid #ffffff66;box-shadow:0 calc(var(--u)*8) calc(var(--u)*30) #0006}
 .lt .nb{background:#0a0a0d;display:flex;flex-direction:column;justify-content:center;padding:0 calc(var(--u)*16);min-width:0;border-bottom:1px solid #fff5}
@@ -107,7 +106,6 @@ body.ovgreen,body.ovgreen .ovwrap{background:#00ff00!important}
 .lt .av2 small{font-size:calc(var(--u)*14);letter-spacing:calc(var(--u)*3);color:#d6e0ff}
 .lt .av2 b{font-size:calc(var(--u)*76);font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
 .qrbox{right:calc(var(--u)*142);bottom:calc(var(--u)*52);width:calc(var(--u)*166)}
-.qrbox.hide{transform:translateX(160%);opacity:0}
 .qh{background:#0a0a0d;border:1px solid #fff6;border-bottom:0;border-radius:calc(var(--u)*14) calc(var(--u)*14) 0 0;text-align:center;padding:calc(var(--u)*7) calc(var(--u)*4);font-size:calc(var(--u)*12);font-weight:700;letter-spacing:calc(var(--u)*1.5)}
 .qh b{display:block;font-size:calc(var(--u)*19);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
 .qc{background:#fff;padding:calc(var(--u)*8);aspect-ratio:1;border:1px solid #fff6;border-top:0;border-radius:0 0 calc(var(--u)*14) calc(var(--u)*14)}
@@ -178,6 +176,21 @@ body.ovgreen,body.ovgreen .ovwrap{background:#00ff00!important}
 .sr .c.av{font-weight:700;color:#f6d878}
 .sr.t1{background:linear-gradient(90deg,#f5c76a44,transparent 75%)}.sr.t1 .rk{color:#f6d878}.sr.t2 .rk{color:#cfd6e6}.sr.t3 .rk{color:#d89156}
 .pg{text-align:right;font-size:calc(var(--u)*12);letter-spacing:calc(var(--u)*2);color:#cdbbea;padding:calc(var(--u)*7) calc(var(--u)*20)}.pg:empty{display:none}
+/* เข้า-ออก: แผงคะแนนขึ้นจากล่าง / กล่องโหวตสไลด์จากขวา */
+.lt,.qrbox{transition:visibility 0s}
+.lt.hide,.qrbox.hide{visibility:hidden;transition:visibility 0s 1s}
+.lt>.pt,.lt>.pn,.qrbox>div{transition:transform .7s cubic-bezier(.2,.9,.25,1.1),opacity .4s}
+.lt>.pn{transition-delay:.1s}.qrbox>.qc{transition-delay:.1s}.qrbox>.vt{transition-delay:.2s}
+.oc{transition:transform .5s cubic-bezier(.2,1.3,.4,1) calc(.35s + var(--k)*50ms),opacity .3s linear calc(.35s + var(--k)*50ms)}
+.lt .av2>*{transition:transform .5s cubic-bezier(.2,1.5,.4,1) .75s,opacity .3s .75s}
+.lt.hide>.pt,.lt.hide>.pn{transform:translateY(calc(var(--u)*300));opacity:0;transition:transform .55s cubic-bezier(.55,0,.8,.4) .25s,opacity .3s .5s}
+.lt.hide>.pt{transition-delay:.35s,.6s}
+.lt.hide .oc{transform:translateY(calc(var(--u)*30));opacity:0;transition:.25s ease-in}
+.lt.hide .av2>*{transform:scale(.4);opacity:0;transition:.25s ease-in}
+.lt.hide>.sp{display:none}
+.qrbox.hide>div{transform:translateX(calc(var(--u)*340));opacity:0;transition:transform .5s cubic-bezier(.55,0,.8,.4),opacity .3s .2s}
+.qrbox.hide>.qc{transition-delay:.08s,.28s}.qrbox.hide>.qh{transition-delay:.16s,.36s}
+.lt .av2 b{font-size:calc(var(--u)*56)}
 </style>
 </head>
 <body>
@@ -234,6 +247,7 @@ body.ovgreen,body.ovgreen .ovwrap{background:#00ff00!important}
       <div class="row"><button class="btn" id="prev">ก่อนหน้า</button><select id="csel"></select><button class="btn" id="next">ถัดไป</button></div>
       <div class="row"><button class="btn g" id="demo">สุ่มคะแนนทดสอบ</button><button class="btn r" id="clear">ล้างคะแนนคนนี้ในรอบนี้</button></div>
       <div class="row"><button class="btn" id="tOv"></button><span class="st" id="sOv"></span></div>
+      <div class="row"><button class="btn" id="tQr"></button><span class="st" id="sQr"></span></div>
     </div>
     <div class="card"><h3>ควบคุมการให้คะแนน</h3>
       <p class="hint" id="scTarget" style="margin:0"></p>
@@ -266,7 +280,6 @@ body.ovgreen,body.ovgreen .ovwrap{background:#00ff00!important}
       <div id="jList"></div>
     </div>
     <div class="card"><h3>หน้าตาโอเวอร์เลย์</h3>
-      <div class="row"><button class="btn" id="tQr"></button><span class="st" id="sQr"></span></div>
       <div class="row"><input id="qrUrl" placeholder="ลิงก์ที่ QR ชี้ไป เช่น https://.../vote?c={name}" style="flex:1 1 260px"><button class="btn g" id="qrSave">บันทึกลิงก์</button></div>
       <p class="hint">ใส่ {name} หรือ {id} ในลิงก์ เพื่อให้ QR เปลี่ยนตามผู้เข้าประกวด</p>
       <div class="row"><label class="btn">เลือกโลโก้มุมขวาบน<input type="file" accept="image/*" hidden id="logoFile"></label><button class="btn r" id="logoClear">ลบโลโก้</button></div>
@@ -297,7 +310,7 @@ body.ovgreen,body.ovgreen .ovwrap{background:#00ff00!important}
     <p style="color:var(--mut);font-size:14px;margin:0 0 8px">ใส่ลิงก์เป็น Browser Source ใน OBS หรือ vMix พื้นหลังจะโปร่งใส ถ้าโปรแกรมไม่รองรับความโปร่งใสให้ใช้ลิงก์พื้นเขียวแล้วทำ Chroma Key</p>
     <div class="row"><input id="lnk1" readonly style="flex:1"><button class="btn" data-copy="lnk1">คัดลอก</button></div>
     <div class="row"><input id="lnk2" readonly style="flex:1"><button class="btn" data-copy="lnk2">คัดลอก</button></div>
-    <p style="color:var(--mut);font-size:13px;margin:10px 0 0">แอดมินสั่งแสดงหรือซ่อนโอเวอร์เลย์ได้จากแท็บแอดมิน แอนิเมชันสไลด์เข้าออกอัตโนมัติ</p>
+    <p style="color:var(--mut);font-size:13px;margin:10px 0 0">แอดมินกดขึ้นหรือซ่อน "คะแนน" และ "โหวต" แยกกันได้จากแท็บแอดมิน พร้อมแอนิเมชันเข้าออก</p>
   </div>
 </section>
 </main>
@@ -311,7 +324,7 @@ const DB_PATH="pageant";
 const KEY="pageant-scoring-v3";
 const NM=["อิซาเบลลา","โจโจ้","ลูยิตา","นาตาลี","โอมาร์","โอเชล","ไพ","อาโบนา"];
 const CS=[["มาเคบา คายา","กานา",20,"🇬🇭"],["ซากุระ ทานากะ","ญี่ปุ่น",330,"🇯🇵"],["ปรียา ศรีวัฒน์","ไทย",280,"🇹🇭"],["คามิลา โรซาส","เม็กซิโก",150,"🇲🇽"],["แอนนา เบิร์ก","สวีเดน",200,"🇸🇪"]];
-let st={cur:0,judges:NM.map((n,i)=>({id:"j"+i,name:n,pin:String(1001+i),img:"",on:true})),cons:CS.map((c,i)=>({id:"c"+i,name:c[0],country:c[1],h:c[2],flag:c[3],flagImg:"",votes:0,img:"",rs:{}})),rounds:[{id:"r1",name:"รอบพรีลิมินารี R1.1"}],round:"r1",autoClose:true,sumShow:false,sumMode:"all",sumTop:10,sumRn:false,sumPage:0,sumAuto:false,sumSec:8,sumT0:0,admin:"admin1234",open:false,ov:true,qr:true,qrUrl:"https://example.com/vote?c={name}",logo:""};
+let st={cur:0,judges:NM.map((n,i)=>({id:"j"+i,name:n,pin:String(1001+i),img:"",on:true})),cons:CS.map((c,i)=>({id:"c"+i,name:c[0],country:c[1],h:c[2],flag:c[3],flagImg:"",votes:0,img:"",rs:{}})),rounds:[{id:"r1",name:"รอบพรีลิมินารี R1.1"}],round:"r1",autoClose:true,sumShow:false,sumMode:"all",sumTop:10,sumRn:false,sumPage:0,sumAuto:false,sumSec:8,sumT0:0,admin:"admin1234",open:false,ov:false,qr:false,qrUrl:"https://example.com/vote?c={name}",logo:""};
 let me="",isAdmin=false,buf="",timers=[],shown={sig:"",cid:"",S:[],v:0},csSig="",qrSig="",logoSig=-1,pend="",pendJ="",pendF="";
 const $=id=>document.getElementById(id);
 const uid=()=>"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -355,7 +368,7 @@ function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");set
 function restart(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
 function shake(el){restart(el,"err")}
 const chip=(j,k)=>`<div class="j" id="j${k}"><div class="av" style="${jbg(j,k)}">${jtx(j)}</div><small>${esc(j.name)}</small><div class="s">-</div></div>`;
-const ochip=(j,k)=>`<div class="oc" id="o${k}"><div class="ph" style="${jbg(j,k)}">${jtx(j)}</div><small>${esc(j.name)}</small><div class="s">-</div></div>`;
+const ochip=(j,k)=>`<div class="oc" id="o${k}" style="--k:${k}"><div class="ph" style="${jbg(j,k)}">${jtx(j)}</div><small>${esc(j.name)}</small><div class="s">-</div></div>`;
 function qrSvg(t){try{const q=qrcode(0,"M");q.addData(t);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}"/></svg>`}catch(e){return ""}}
 
 function render(){
@@ -393,10 +406,10 @@ function render(){
  const order=st.cons.map(x=>({x,a:avgOf(x)})).sort((p,q)=>q.a-p.a);
  $("rank").innerHTML=order.map((o,r)=>`<li><span>${r+1}. ${esc(o.x.name)} <small style="color:var(--mut)">${esc(o.x.country)}</small></span><b>${o.a?o.a.toFixed(2):"-"}</b></li>`).join("");
  $("lt").classList.toggle("hide",!(st.ov&&!st.sumShow));renderSum();renderSumOv();$("rankH").textContent="อันดับคะแนนเฉลี่ย · "+rname();renderCtl(c);
- $("qrb").classList.toggle("hide",!(st.ov&&!st.sumShow&&st.qr&&st.qrUrl));$("ovlogo").classList.toggle("hide",!((st.ov||st.sumShow)&&st.logo));
+ $("qrb").classList.toggle("hide",!(st.qr&&!st.sumShow&&st.qrUrl));$("ovlogo").classList.toggle("hide",!((st.ov||st.qr||st.sumShow)&&st.logo));
  $("sOpen").textContent=st.open?"เปิดรับคะแนน":"ปิดรับคะแนน";$("sOpen").className="st "+(st.open?"on":"off");$("tOpen").textContent=st.open?"ปิดรับคะแนน":"เปิดรับคะแนน";
- $("sOv").textContent=st.ov?"โอเวอร์เลย์แสดงอยู่":"โอเวอร์เลย์ซ่อนอยู่";$("sOv").className="st "+(st.ov?"on":"off");$("tOv").textContent=st.ov?"ซ่อนโอเวอร์เลย์":"แสดงโอเวอร์เลย์";
- $("sQr").textContent=st.qr?"แสดง QR และโหวต":"ซ่อน QR และโหวต";$("sQr").className="st "+(st.qr?"on":"off");$("tQr").textContent=st.qr?"ซ่อน QR/โหวต":"แสดง QR/โหวต";
+ $("sOv").textContent=st.ov?"คะแนนแสดงอยู่":"คะแนนซ่อนอยู่";$("sOv").className="st "+(st.ov?"on":"off");$("tOv").textContent=st.ov?"ซ่อนคะแนน":"ขึ้นคะแนน";
+ $("sQr").textContent=st.qr?"โหวตแสดงอยู่":"โหวตซ่อนอยู่";$("sQr").className="st "+(st.qr?"on":"off");$("tQr").textContent=st.qr?"ซ่อนโหวต":"ขึ้นโหวต";
  const jm=st.judges.find(j=>j.id===me);
  $("padCnt").textContent=jm?"คะแนนของคุณ: "+fmt(sc(c)[me]??null):"";
  $("padWho").textContent=jm?"กรรมการ: "+jm.name+(st.open?"":" (ปิดรับคะแนน)"):"";
